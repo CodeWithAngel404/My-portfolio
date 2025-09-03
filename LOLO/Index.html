@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angel's Portfolio</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #1dd1f9f1;
+      --dark-bg: #121212;
+      --light-bg: #f8f9fa;
+      --text-light: #f8f9fa;
+      --text-dark: #212529;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--dark-bg);
+      color: var(--text-light);
+    }
+    
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 70px; 
+    }
+    
+    section {
+      padding: 80px 0;
+    }
+    
+    .navbar {
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                  url("/CSS/WhatsApp\ Image\ 2025-08-25\ at\ 03.09.01_1ce23d24.jpg") center/cover no-repeat;
+      color: rgb(247, 245, 245);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-direction: column;
+    }
+    
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+    
+    .hero .lead {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .btn-warning {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      color: var(--text-dark);
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-warning:hover {
+      background-color: #8b7125;
+      border-color: #88712e;
+      transform: translateY(-1px);
+    }
+    
+    .section-title {
+      position: relative;
+      margin-bottom: 3rem;
+      font-weight: 700;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -15px;
+      transform: translateX(-20%);
+      width: 80px;
+      height: 4px;
+      background-color: var(--primary-color);
+    }
+    
+    #about {
+      background-color: var(--light-bg);
+      color: var(--text-dark);
+    }
+    
+    .profile-img {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      border: 5px solid var(--primary-color);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .skill-progress {
+      height: 25px;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+      background-color: #e9ecef;
+      overflow: hidden;
+    }
+    
+    .progress-bar {
+      background-color: var(--primary-color);
+      color: var(--text-dark);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 1s ease-in-out;
+    }
+    
+    .project-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+      border: none;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+    
+    .project-card img {
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .project-card:hover img {
+      transform: scale(1.05);
+    }
+    
+    .card-body {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .card-title {
+      color: var(--text-dark);
+      font-weight: 700;
+    }
+    
+    .card-text {
+      flex-grow: 1;
+      color: #6c757d;
+    }
+    
+    #contact {
+      background-color: var(--light-bg);
+      color: var(--text-dark);
+    }
+    
+    .btn-outline-warning {
+      color: var(--text-dark);
+      border-color: var(--primary-color);
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-outline-warning:hover {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      color: var(--text-dark);
+      transform: translateY(-2px);
+    }
+    
+    footer {
+      background: #111;
+      color: #fff;
+      padding: 20px 0;
+      text-align: center;
+    }
+    
+    /* Animation for progress bars */
+    @keyframes progressAnimation {
+      0% { width: 0%; }
+    }
+    
+    .animate-progress {
+      animation: progressAnimation 1.5s ease-in-out forwards;
+    }
+    
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero .lead {
+        font-size: 1.2rem;
+      }
+      
+      .profile-img {
+        width: 200px;
+        height: 200px;
+        margin-bottom: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Angel's Portfolio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="container">
+    <h1>Hello, I'm Angel</h1>
+    <p class="lead">Frontend Developer | JavaScript Enthusiast | Lifelong Learner</p>
+    <a href="#contact" class="btn btn-warning btn-lg mt-3">Let's connect!</a>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="py-5">
+  <div class="container">
+    <h2 class="text-center section-title">About Me</h2>
+    <div class="row align-items-center">
+      <div class="col-md-4 text-center">
+        <img src="./BS folder/assets/WhatsApp Image 2025-08-25 at 03.07.06_31aba34e.jpg" alt="Profile Picture" class="img-fluid rounded-circle profile-img">
+      </div>
+      <div class="col-md-8">
+        <p class="mt-3 fs-5">I'm a passionate frontend developer with a growing love for JavaScript. I enjoy bringing ideas to life in the browser, solving problems, and building beautiful, responsive websites. This portfolio is just the beginning of my journey 🚀.</p>
+        <p class="fs-5">When I'm not coding, you can find me exploring new technologies, contributing to open source projects, or sharing my knowledge with the developer community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="py-5">
+  <div class="container">
+    <h2 class="text-center section-title">My Skills</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <h5>HTML</h5>
+        <div class="skill-progress">
+          <div class="progress-bar" role="progressbar" style="width: 0%" data-width="80%">80%</div>
+        </div>
+        <h5>CSS</h5>
+        <div class="skill-progress">
+          <div class="progress-bar" role="progressbar" style="width: 0%" data-width="65%">65%</div>
+        </div>
+        <h5>JavaScript</h5>
+        <div class="skill-progress">
+          <div class="progress-bar" role="progressbar" style="width: 0%" data-width="10%">10%</div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <h5>Bootstrap</h5>
+        <div class="skill-progress">
+          <div class="progress-bar" role="progressbar" style="width: 0%" data-width="80%">80%</div>
+        </div>
+        <h5>Git & GitHub</h5>
+        <div class="skill-progress">
+          <div class="progress-bar" role="progressbar" style="width: 0%" data-width="25%">25%</div>
+        </div>
+        <h5>Responsive Design</h5>
+        <div class="skill-progress">
+          <div class="progress-bar" role="progressbar" style="width: 0%" data-width="55%">55%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="py-5 bg-light text-dark">
+  <div class="container">
+    <h2 class="text-center section-title">My Projects</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card project-card">
+          <img src="./BS folder/assets/IMG-20250825-WA0009.jpg" class="card-img-top" alt="Calculator App">
+          <div class="card-body">
+            <h5 class="card-title">Calculator App</h5>
+            <p class="card-text">A simple calculator built with HTML, CSS, and JavaScript, my first JS milestone.</p>
+            <div class="mt-auto">
+              <a href="#" class="btn btn-sm btn-outline-warning">View Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card project-card">
+          <img src="./BS folder/assets/IMG-20250825-WA0007.jpg" class="card-img-top" alt="Portfolio Website">
+          <div class="card-body">
+            <h5 class="card-title">Portfolio Website</h5>
+            <p class="card-text">This portfolio, showcasing my frontend skills and journey so far.</p>
+            <div class="mt-auto">
+              <a href="#" class="btn btn-sm btn-outline-warning">View Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card project-card">
+          <img src="./BS folder/assets/IMG-20250825-WA0008.jpg" class="card-img-top" alt="Coming Soon">
+          <div class="card-body">
+            <h5 class="card-title">Coming Soon</h5>
+            <p class="card-text">More exciting projects on the way as I continue learning and building.</p>
+            <div class="mt-auto">
+              <a href="#" class="btn btn-sm btn-outline-warning disabled">Coming Soon</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-5">
+  <div class="container text-center">
+    <h2 class="section-title">Contact Me</h2>
+    <p class="mb-4 fs-5">Let's connect! You can reach me through:</p>
+    <div class="d-flex justify-content-center flex-wrap">
+      <a href="mailto:nguangel3@gmail.com" class="btn btn-outline-warning m-2 px-4">Email</a>
+      <a href="https://www.linkedin.com/in/salome-mdooter-nguekwagh-b95b38379?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" class="btn btn-outline-warning m-2 px-4">LinkedIn</a>
+      <a href="https://github.com/CodeWithAngel404" target="_blank" class="btn btn-outline-warning m-2 px-4">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 Angel. All Rights Reserved.</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Animate progress bars when scrolled into view
+  document.addEventListener('DOMContentLoaded', function() {
+    const progressBars = document.querySelectorAll('.progress-bar');
+    
+    const animateProgressBars = () => {
+      progressBars.forEach(bar => {
+        const barPosition = bar.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.3;
+        
+        if(barPosition < screenPosition) {
+          const width = bar.getAttribute('data-width');
+          bar.style.width = width;
+          bar.classList.add('animate-progress');
+        }
+      });
+    };
+    
+    // Run on load and scroll
+    window.addEventListener('scroll', animateProgressBars);
+    animateProgressBars(); // Initial check
+    
+    // Smooth scrolling for navbar links
+    document.querySelectorAll('.navbar-nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        window.scrollTo({
+          top: target.offsetTop - 70, // Adjust for fixed navbar
+          behavior: 'smooth'
+        });
+      });
+    });
+  });
+</script>
+</body>
+</html>

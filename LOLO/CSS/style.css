@@ -1,0 +1,31 @@
+  body {
+      font-family: 'Poppins', sans-serif;
+    }
+    html {
+      scroll-behavior: smooth; 
+    }
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                  url('../BS\ folder/assetsBS folder/assets/WhatsApp Image 2025-08-25 at 03.09.01_1ce23d24.jpg') center/cover no-repeat;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-direction: column;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+    .project-card img {
+      height: 200px;
+      object-fit: cover;
+    }
+    footer {
+      background: #111;
+      color: #fff;
+      padding: 15px 0;
+      text-align: center;
+    }
